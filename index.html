@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ada Pesan Untukmu! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(5px);
+            transition: all 0.5s ease;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #4a4a4a;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        /* Efek Hati Terbang */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: fly 3s linear infinite;
+            opacity: 0;
+            bottom: 0;
+        }
+        @keyframes fly {
+            0% {
+                bottom: 0;
+                opacity: 1;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="judul">Hai Kamu... ✨</h1>
+        <p id="pesan">Aku punya sesuatu buat kamu. Coba klik tombol di bawah ini deh!</p>
+        <button class="btn" id="tombol" onclick="gantiPesan()">Klik Di Sini ❤️</button>
+    </div>
+
+    <script>
+        // Daftar gombalan yang akan muncul bergantian
+        const daftarGombalan = [
+            "Kamu tahu gak kenapa pelangi itu indah?",
+            "Karena warnanya warna-warni... Tapi tetep kalah indah sih sama senyuman kamu. 🫣",
+            "Katanya kalau malam itu gelap, tapi kok semenjak ada kamu rasanya terang terus ya?",
+            "Soalnya kamu itu kayak lampu bohlam di hatiku, menerangi setiap sudut sepi. 💡",
+            "Satu lagi deh...",
+            "Aku gak minta muluk-muluk kok dari kamu...",
+            "Cuma mau minta kamu tetap di samping aku terus ya? Hehe. I love you! ❤️"
+        ];
+
+        let indeks = 0;
+
+        function gantiPesan() {
+            const pesanElemen = document.getElementById("pesan");
+            const judulElemen = document.getElementById("judul");
+            const tombolElemen = document.getElementById("tombol");
+
+            // Efek memunculkan hati terbang setiap klik
+            buatHati();
+
+            if (indeks < daftarGombalan.length) {
+                // Ganti judul di halaman tertentu agar seru
+                if(indeks === 2) judulElemen.innerText = "Ehem... 😉";
+                if(indeks === 5) judulElemen.innerText = "Terakhir... 🌹";
+
+                pesanElemen.innerHTML = daftarGombalan[indeks];
+                indeks++;
+                
+                if (indeks === daftarGombalan.length) {
+                    tombolElemen.innerText = "Peluk Sekali! 🤗";
+                }
+            } else {
+                judulElemen.innerText = "Yay! Selesai! 🥰";
+                pesanElemen.innerHTML = "Sekarang screenshot bagian ini terus kirim ke aku ya!";
+                tombolElemen.style.display = "none";
+            }
+        }
+
+        // Fungsi membuat animasi hati bertaburan
+        function buatHati() {
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerText = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+                document.body.appendChild(heart);
+
+                // Hapus hati dari html setelah animasi selesai agar tidak lemot
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
